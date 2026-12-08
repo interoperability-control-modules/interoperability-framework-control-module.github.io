@@ -1,4 +1,6 @@
 mkdocs-material
 mkdocs-caption
+# mkdocs-caption 1.3.0 writes a tag Markdown 3.10 and later reject, leaving captions as raw text
+Markdown<3.10
 pre-commit
 git+https://github.com/jackdewinter/pymarkdown@main

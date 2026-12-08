@@ -6,9 +6,9 @@ are further discussed in
 [Interoperable Energy Storage Control and Communication Framework Development](https://ieeexplore.ieee.org/document/10891219).
 
 
-# Experimentation Results with VOLTTRON
+# Experimentation Results
 
-In the VOLTTRON platform, the Battery Energy Storage Systems (BESS) within the grid is integrated using modular agents for efficiency and cost-effectiveness. Multiple agents such as the [Forecaster](forecaster-agent.md), [Grid Signals](grid-signals.md), [Real-Time Control](rt-control.md) (MESA Charge/Discharge Power mode) and [Scheduler](scheduler.md) are the data source for the system with the help of external data sources include CO2 intensity, energy generation breakdown and electricity prices from APIs to indicate BESS operations.
+In the framework, the Battery Energy Storage Systems (BESS) within the grid is integrated using modular agents for efficiency and cost-effectiveness. Multiple agents such as the [Forecaster](forecaster-agent.md), [Grid Signals](grid-signals.md), [Real-Time Control](rt-control.md) (MESA Charge/Discharge Power mode) and [Scheduler](scheduler.md) are the data source for the system with the help of external data sources include CO2 intensity, energy generation breakdown and electricity prices from APIs to indicate BESS operations.
 
 
 ## Key Features
@@ -20,7 +20,7 @@ In the VOLTTRON platform, the Battery Energy Storage Systems (BESS) within the g
 | **Optimization Objectives** | Focuses on minimizing electricity expenses using forecasted price signals for a 24-hour operation plan. |
 | **Constraints**          | Ensures BESS power limits and State of Charge (SoC) boundaries are maintained.                |
 | **Power Management**     | Utilizes price signals for efficient battery charging and discharging.                        |
-| **Modular Integration**  | VOLTTRON agents collaborate to provide dynamic and efficient energy management.               |
+| **Modular Integration**  | The agents collaborate to provide dynamic and efficient energy management.                    |
 
 Figure: MESA Charge/Discharge mode implementation, showing the Scheduler agent's 24-hour battery operation plan based
 on price signals to minimize costs and reduce peak power. {#mesa-charge-discharge}
@@ -28,7 +28,7 @@ on price signals to minimize costs and reduce peak power. {#mesa-charge-discharg
 ![](image.png)
 
 
-This implementation highlights how predictive modeling and real-time data enhance energy management and grid service delivery through VOLTTRON, demonstrating adaptive, efficient and cost-effective operations.
+This implementation highlights how predictive modeling and real-time data enhance energy management and grid service delivery through the framework, demonstrating adaptive, efficient and cost-effective operations.
 
 # Industry Engagement and Ongoing Testing
 

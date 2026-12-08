@@ -56,7 +56,6 @@ The documentation pages live in the `docs` directory and are organized by `mkdoc
 | `docs/scheduler.md`, `docs/es-control-integration.md` | Scheduler and ES-Control / Control Evaluation Engine integration. |
 | `docs/grid-signals.md`, `docs/forecaster-agent.md` | Grid Signals and Forecaster agents. |
 | `docs/openfmb.md` | OpenFMB Integration with the framework via message bus adapters. |
-| `docs/der-control-fastlib.md`, `docs/deployment.md` | The der-control-fastlib runtime and the deployment guide. |
 | `docs/test-cases.md`                    | Test cases, experimentation results, and the ongoing industry test setup.                |
 
 Figures are stored in `docs/images`. The source presentation and figures used on the site are maintained in the

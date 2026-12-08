@@ -5,9 +5,16 @@ the [Applications](rt-control.md) on the [der-control-fastlib runtime](der-contr
 separate process that connects to one `aems-server`, so a deployment consists of starting the server, starting the
 framework components that talk to devices, and then starting the applications that consume the normalized data.
 
-!!! note "Deploying on VOLTTRON"
-    The components can also be deployed on a full Eclipse VOLTTRON platform. In that case, replace the `run_agent`
+!!! tip "Quick start"
+    To try the framework without working through the steps below, [icmstack](icm-stack.md) installs and starts a
+    complete system, with simulated devices, in one command.
+
+!!! note "Deploying on the modular platform"
+    The components can also be deployed on the full modular platform. In that case, replace the `run_agent`
     commands below with the `vctl install` and `vctl config store` commands given on each component's page.
+
+Once the components run, the [configuration UI](configuration-ui.md) is the easiest way to add devices, define
+resources and bridges, and check that data is flowing.
 
 ## Deployment layout
 
@@ -98,6 +105,15 @@ NATS proxy process for each configured broker:
 ```shell
 python -m bus_adapter.agent --identity platform.bus_adapter --host 127.0.0.1 --port 8000 \
     --config $VOLTTRON_HOME/configs/bus_adapter.json
+```
+
+### Resource Bridge
+
+To copy data from one device to another across protocols, or between a device and an OpenFMB profile topic, deploy the
+[Resource Bridge](resource-bridge.md) and configure its bridges:
+
+```shell
+pip install git+https://github.com/interoperability-control-modules/resource-bridge
 ```
 
 ### Device drivers

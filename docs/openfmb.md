@@ -3,7 +3,6 @@
 [Message Bus Adapter](https://github.com/interoperability-control-modules/message-bus-adapter){ .md-button }
 [MQTT Protocol Proxy](https://github.com/interoperability-control-modules/lib-protocol-proxy-mqtt){ .md-button }
 [NATS Protocol Proxy](https://github.com/interoperability-control-modules/lib-protocol-proxy-nats){ .md-button }
-[OpenFMB Test Tool](https://github.com/interoperability-control-modules/openfmb_der){ .md-button }
 
 Message Bus is a critical middleware component in the distributed systems architecture on various systems
 and environments. Open Field Message Bus (open FMB) is an extensive framework for robust communication between
@@ -67,8 +66,9 @@ adapters while continuing to talk directly to devices through drivers:
 
 * **[Message bus adapters](message-bus-adapter.md)** connect the internal framework message bus with external OpenFMB
   buses over [NATS](nats.md) and [MQTT](mqtt.md).
-  An OpenFMB device adapter on the external bus exposes SunSpec, MESA (DNP3), and IEEE 2030.5 DER devices as OpenFMB
-  nodes, and OpenFMB applications on that bus can interact with the framework.
+  The [Resource Bridge](resource-bridge.md) presents SunSpec, MESA (DNP3), and IEEE 2030.5 DER devices as OpenFMB
+  profile topics on the framework bus, and the adapter relays those topics to the external bus, so OpenFMB
+  applications on that bus can interact with the framework.
 * **Device drivers** enable direct point-to-point communication with controllers and DER devices over Modbus, DNP3,
   and HTTP (IEEE 2030.5).
 * **Identifier mapping and data-model transformations**, provided by the mapping and transform registries of the
@@ -92,4 +92,3 @@ Code for the OpenFMB integration components:
 * [message-bus-adapter](https://github.com/interoperability-control-modules/message-bus-adapter)
 * [lib-protocol-proxy-nats](https://github.com/interoperability-control-modules/lib-protocol-proxy-nats)
 * [lib-protocol-proxy-mqtt](https://github.com/interoperability-control-modules/lib-protocol-proxy-mqtt)
-* [openfmb_der](https://github.com/interoperability-control-modules/openfmb_der) (OpenFMB test tool)

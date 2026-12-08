@@ -299,13 +299,13 @@ classes. Where the SunSpec scale factors are applied is a build-time choice, `sc
 
 | Mode        | Behavior                                                                                                                        |
 |-------------|---------------------------------------------------------------------------------------------------------------------------------|
-| `transform` | The driver publishes raw registers including the `_SF` points; reads apply `scale_reg_pow_10` and writes bake the discovered factor in as a constant. |
-| `driver`    | The driver applies the factors through a `Transform` column in its registry; the `_SF` points are omitted and the transforms pass values through unchanged. |
+| `driver` (default) | The driver applies the factors through a `Transform` column in its registry (`sunssf(705_V_SF)`); the `_SF` points are omitted and the transforms pass values through unchanged. |
+| `service`   | The driver publishes raw registers including the `_SF` points; reads apply `scale_reg_pow_10` and writes bake the discovered factor in as a constant. This mode was called `transform` before November 2026. |
 
 The SunSpec discovery tool scans a device over Modbus TCP or RTU, or reads a pysunspec2 JSON device description
 offline, and writes the whole configuration set: a registry for the `modbus` driver, a registry for the `fake`
 driver with the discovered values as starting values, the device configurations for both, the service configuration,
-and a `vctl` script that stores them. It requires the optional `discovery` extra, which installs pysunspec2.
+and a script that stores them in the platform's configuration store. It requires the optional `discovery` extra, which installs pysunspec2.
 
 ```shell
 pip install "interoperability-service[discovery] @ git+https://github.com/interoperability-control-modules/interoperability-service"
@@ -317,7 +317,7 @@ python -m interoperability.discovery.sunspec --file device.json --out build/   #
 |-------------------|----------------------------------|--------------------------------------------------------------------|
 | `--host`, `--port`, `--unit` | `502`, `1`            | Modbus TCP target. `--serial` selects Modbus RTU; `--file` reads a device description instead. |
 | `--out`           | required                         | Directory for the generated files.                                  |
-| `--scaling`       | `transform`                      | `transform` or `driver`, as above.                                  |
+| `--scaling`       | `driver`                         | `driver` or `service`, as above.                                    |
 | `--format-name`   | `sunspec_device`                 | Name of the generated device format.                               |
 | `--device-topic`  | `devices/site1/feeder1/inverter` | Topic the driver publishes the device on.                          |
 | `--uai`           | `site1/inverter`                 | UAI of the canonical resource, `/`-separated.                      |
@@ -325,19 +325,28 @@ python -m interoperability.discovery.sunspec --file device.json --out build/   #
 **IEEE 1815.2 devices.** The same machinery serves an outstation behind the `dnp3` driver, with point names
 `<table>_<index>` (`AI_297`, `AO_217`, `BI_93`) validated against the service's IEEE 1815.2 point registry. The
 device format maps onto `1815.2.inputs` and `1815.2.outputs`, and back from `1815.2.outputs` only, since inputs are
-read-only on a device. DNP3 has no self-description, so the discovery tool takes the point set from a test-tool
-profile file or any index listing and writes the same configuration set:
+read-only on a device. The edit windows of curves and schedules are carried to the device as ordered batches of flat
+points. DNP3 has no self-description, so there are three ways to obtain the point set:
+
+* **Scan.** The `discover` RPC (and the Discover dialog of the [configuration UI](configuration-ui.md)) integrity-polls
+  a reachable outstation and lists the points it serves.
+* **Profile.** `interoperability.discovery.dnp3` takes the point set from a test-tool profile file or any index listing.
+* **Served outstation.** For an outstation the platform itself serves, the service composes the device from the
+  function groups of the standard (`dnp3_functions` lists them with the size of each conformance core), including
+  optional points by name, sized curves and schedules, and the rows of multiplexed curve and schedule areas.
 
 ```shell
 python -m interoperability.discovery.dnp3 --profile mandatory_1547.json --out build/ \
-    --outstation-ip 10.0.0.22 --port 20000
+    --outstation-ip 10.0.0.22 --port 20000 [--served]
 ```
 
-It accepts `--scaling`, `--format-name` (default `dnp3_device`), `--device-topic`, and `--uai` as the SunSpec tool
-does. Multipliers and offsets come from the profile, so both scaling modes work without device discovery; the current
-`dnp3` driver applies neither, so `transform` is the mode that works today.
+It accepts `--scaling`, `--format-name` (default `dnp3_device`), `--device-topic` and `--uai` as the SunSpec tool does,
+and `--served` for an outstation the platform serves. Multipliers and offsets come from the profile, so both scaling
+modes work without device discovery. In `driver` mode (the default) the multiplier goes in the registry's `Scaling`
+column, which the DNP3 proxy applies in both directions and in both roles, and an offset goes in the `Transform`
+column; the multiplier is never in both columns. In `service` mode the device-format transform applies them.
 
-**IEEE 2030.5.** There is no register device to discover: the VOLTTRON 2030.5 agent mirrors a driver device to a
+**IEEE 2030.5.** There is no register device to discover: the platform's 2030.5 interface mirrors a driver device to a
 2030.5 server through a point map of `Object::property` rows. `interoperability.discovery.point_maps` generates that
 map for any device format that reaches `2030.5` from the composed field map of the chosen chain. Messages from a
 2030.5 source are already in the service's `2030.5` format and need no device format.
@@ -348,10 +357,18 @@ The service runs under the VIP identity `platform.presentation` and exposes the 
 
 | Method / topic                                                                           | Type   | Returns               | Description                                                                                                                                                                                                                                                                                           |
 |------------------------------------------------------------------------------------------|--------|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `resolve(uai, as_format=None, strict=False)`                                             | RPC    | dict                  | Resolves a UAI to its canonical resource. When `as_format` is given, the result also includes `target_format` and `transform`, the ordered list of transform patterns from the resource's `data_format` to `as_format` (empty when they are the same). Returns `{}` if nothing canonical is found and fails with `TransformNotFoundError` if the resource cannot be converted. |
+| `resolve(uai, as_format=None, strict=False, fields=None, direction='read')`                                             | RPC    | dict                  | Resolves a UAI to its canonical resource. When `as_format` is given, the result also includes `target_format` and `transform`, the ordered list of transform patterns from the resource's `data_format` to `as_format` (empty when they are the same). Returns `{}` if nothing canonical is found and fails with `TransformNotFoundError` if the resource cannot be converted. The result also carries the resource's `parameters` (aliases override the canonical's), its `encoding` and, for non-JSON encodings, a `codec`. `direction='write'` returns the chain that turns a message in `as_format` into the resource's own format, and `fields` names the fields the message carries so that the chain is chosen for how much of *those* it retains. |
 | `lookup_transform(input_format, output_format)`                                          | RPC    | list of pattern dicts | The transform chain between two formats. An empty list means no transform is needed. When no chain exists the call fails with `TransformNotFoundError`, saying whether a format is unknown or the formats are not connected.                                                                        |
 | `score_transform(input_format, output_format, fields=None)`                              | RPC    | dict                  | The chain `lookup_transform` would choose, as `path` (the formats passed through) and `retention` (the fraction of source fields that reach the end), scored over `fields` if given.                                                                                                                 |
 | `register_transform(input_format, output_format, pattern, update=False, lossiness=None)` | RPC    | bool                  | Adds a transform edge at runtime. If the pair already has a different transform it is kept, with a warning, unless `update` is true; registering the same pattern again is a no-op. Malformed patterns are rejected. Returns whether the registry changed.                                            |
+| `transform_chain(input_format, output_format, fields=None)`                              | RPC    | dict                  | The best chain between two formats with the formats it passes through and the fraction of `fields` it retains.                                                                                                                                                                                       |
+| `list_formats()`, `list_transforms()`                                                    | RPC    | dict, list            | Every format the registry knows (whether it is a hub, its field declaration) and every registered edge with its measured properties and whether it is bundled, local or replaces a bundled one.                                                                                                      |
+| `describe_transform(input_format, output_format)`, `edge_report(input_format, output_format)` | RPC | dict                | One edge in full (pattern, every field mapping with its fidelity), and what a direct transform contributes beside the alternative chains between the same formats.                                                                                                                                  |
+| `chain_report(input_format, output_format, fields=None)`                                 | RPC    | dict                  | The chain the service would pick, hop by hop: what each hop keeps and loses.                                                                                                                                                                                                                         |
+| `compile_pattern(pattern, input_format=None)`, `preview(input_format, output_format, message, fields=None)` | RPC | dict          | Validate a transform pattern as the registry would compile it, and run the chosen chain over one message without writing or publishing anything.                                                                                                                                                      |
+| `check_references()`                                                                     | RPC    | dict                  | Alias reference cycles and dangling aliases.                                                                                                                                                                                                                                                          |
+| `discover(protocol, options=None)`, `dnp3_functions()`                                   | RPC    | dict                  | Run a discovery generator (SunSpec, IEEE 1815.2, IEEE 2030.5) and return the entries a device needs, for a client to review and store; list the IEEE 1815.2 function groups a served outstation is composed from.                                                                                    |
+| `driver_health(topic=None, regex=None)`, `driver_status(topic=None, regex=None)`         | RPC    | dict                  | The platform driver's health and point status reports, relayed for clients (such as the configuration UI) that reach agents through the web service.                                                                                                                                                  |
 | `mapper/update`                                                                          | PubSub | none                  | Publish a list of mapping objects (same structure as the `mappings` configuration below) to add resources to the UAI tree at runtime.                                                                                                                                                                 |
 
 ## Configuration
@@ -419,20 +436,16 @@ Each entry in `formats` is keyed by format name:
 | `fields` | list of strings | The fields the format can carry, as dotted paths with `*` for repeating groups. Used to measure how much of the format a transform covers. |
 
 Configuration definitions are authoritative: a transform for a pair that already exists replaces the earlier one, and
-a pair defined twice in one configuration keeps the first and logs a warning. Store the configuration with:
-
-```shell
-vctl config store platform.presentation config path/to/config.json
-```
+a pair defined twice in one configuration keeps the first and logs a warning. Store the configuration in the platform's configuration store, or edit it on the **Agents** tab of the [configuration UI](configuration-ui.md).
 
 ## Consuming a resource from another agent
 
-`interoperability.resource.ResourceData` is a client-side helper used by the
+`icm.resources.ResourceData` (from the `icm-lib-resources` package) is a client-side helper used by the
 [Message Bus Adapter](message-bus-adapter.md) and available to any agent. It resolves a UAI through the service, compiles the returned transform, subscribes to the
 canonical publication topic, and delivers transformed payloads to a callback under the caller's own local topic:
 
 ```python
-from interoperability.resource import ResourceData
+from icm.resources import ResourceData
 
 def on_data(peer, sender, bus, topic, headers, message):
     ...  # message is already in the requested format
@@ -476,7 +489,7 @@ The service is at an early stage. Current limitations:
 * **Transform weighting is measured from the patterns alone.** It does not know when a mapping is semantically
   approximate unless the author marks it with `approx()`, and there is no empirical round-trip check yet; the
   `lossiness` override exists so that one can be applied when it is written.
-* **Inverse transforms** are attached to most functions but reverse pipelines are not yet generated automatically.
+* **Writes depend on inverses.** A chain chosen with `direction='write'` can only use functions that declare an inverse; a point behind a function without one cannot be written back.
 * **No default mappings ship with the package**, so UAIs must be supplied through the configuration store, the
   `mapper/update` topic, or the discovery tools.
 * **Agent-level tests** of the RPC and pubsub behavior are not yet in place.
@@ -484,25 +497,12 @@ The service is at an early stage. Current limitations:
 ## Requirements
 
 * Python >= 3.10
-* Modular Eclipse VOLTTRON (`volttron-core` >= 2.0.0rc30) or the
-  [der-control-fastlib runtime](der-control-fastlib.md). The agent falls back to the monolithic `volttron.platform`
-  imports if `volttron-core` is not installed.
+* An installed and running platform
 * Runtime libraries, installed with the package: `convtools`, `networkx`, `pydantic` 2, `pyparsing`, `treelib`
 * Optional `discovery` extra for the SunSpec discovery tool: `pysunspec2`
 
 ## Installation
 
-Before installing, VOLTTRON should be installed and running and its virtual environment should be active.
-Information on how to install the VOLTTRON platform can be found
-[here](https://github.com/eclipse-volttron/volttron-core).
+[icmstack](icm-stack.md) installs and starts the service together with the rest of the framework (`icmstack start interop`), and the [configuration UI](configuration-ui.md) manages it once it runs. To install it by hand, install the `interoperability-service` package into the platform's environment and start it as an agent with the identity `platform.presentation`.
 
-```shell
-git clone https://github.com/interoperability-control-modules/interoperability-service
-vctl install ./interoperability-service --vip-identity platform.presentation --tag interop --start
-vctl config store platform.presentation config path/to/config.json
-vctl status
-```
-
-Other agents look the service up by the identity `platform.presentation`, so keep that identity unless the callers are
-also changed. For deployment on the der-control-fastlib runtime, including as a container, see
-[Deployment](deployment.md).
+Other agents look the service up by that identity, so keep it unless the callers are also changed.

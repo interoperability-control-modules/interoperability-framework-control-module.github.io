@@ -10,7 +10,7 @@ operate the storage system. It currently produces:
 * **CO₂ signals**: carbon intensity and power generation breakdown, both real-time and as a 24-hour forecast, from
   the [Electricity Maps](https://www.electricitymaps.com/) API.
 
-These signals, together with the outputs of the [Forecaster Agent](forecaster-agent.md), are stored by the VOLTTRON
+These signals, together with the outputs of the [Forecaster Agent](forecaster-agent.md), are stored by the platform's
 historian and visualized in Grafana, as shown in [](#grid-signals-dashboard).
 
 Figure: Grafana dashboard of grid signals and forecasts: real-time and forecast CO₂ intensity, power consumption and
@@ -34,7 +34,7 @@ forward 24 hours as a naive forecast.
 
 ## Configuration
 
-The agent is configured through the VOLTTRON configuration store. Signal types are nested under
+The agent is configured through the platform's configuration store. Signal types are nested under
 `type_of_grid_service_signals`, with a `price` block and/or a `co2` block.
 
 | Parameter               | Description                                                                        |
@@ -94,14 +94,13 @@ and whether a token is set.
 ## Requirements
 
 * Python >= 3.10
-* VOLTTRON >= 10.0
+* An installed and running platform
 * `pandas`, `numpy`, `python-dateutil`, `requests`
 
 ## Installation
 
-Before installing, VOLTTRON should be installed and running with its virtual environment active.
+Before installing, the platform should be installed and running with its virtual environment active. Clone the repository, install the package into that environment, and start it as an agent of the platform. Then store its configuration in the platform's configuration store, or edit it on the **Agents** tab of the [configuration UI](configuration-ui.md).
 
 ```shell
 git clone https://github.com/interoperability-control-modules/grid-signals
-vctl install ./grid-signals --tag grid-signals --start
 ```

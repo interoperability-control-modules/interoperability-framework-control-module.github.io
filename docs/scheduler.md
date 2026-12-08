@@ -2,7 +2,7 @@
 
 [Code & Installation Instructions](https://github.com/interoperability-control-modules/scheduler){ .md-button }
 
-The scheduler agent plays a vital role within the VOLTTRON agents' framework, facilitating efficient energy management
+The scheduler agent plays a vital role within the agents' framework, facilitating efficient energy management
 and ensuring seamless integration with other service agents. The agent is primarily responsible for scheduling energy
 storage and grid operations by leveraging forecasted data on demand, generation, and pricing. It is supported by a
 modular architecture allowing for incorporating various algorithmic approaches to optimize energy scheduling
@@ -104,14 +104,8 @@ record of the computed schedule for historians and other subscribers, such as th
 ## Requirements
 
 * Python >= 3.10
-* VOLTTRON >= 10.0
+* An installed and running platform
 
 ## Installation
 
-Before installing, VOLTTRON should be installed and running with its virtual environment active.
-
-```shell
-git clone https://github.com/interoperability-control-modules/scheduler
-vctl install ./scheduler --vip-identity agent.scheduler --tag scheduler --start
-vctl config store agent.scheduler config path/to/config.json
-```
+[icmstack](icm-stack.md) installs and starts the scheduler (`icmstack start scheduler`). To install it by hand, install the `scheduler` package into the platform's environment and start it as an agent. Store its configuration in the platform's configuration store, or edit it on the **Agents** tab of the [configuration UI](configuration-ui.md).

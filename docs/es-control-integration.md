@@ -56,7 +56,7 @@ pip install pandas julia
 Then, in Julia, point PyCall at that interpreter and activate the engine:
 
 ```julia
-ENV["PYTHON"] = "/home/volttron/.pyenv/versions/3.10.14/envs/pyjulia/bin/python"
+ENV["PYTHON"] = "/home/user/.pyenv/versions/3.10.14/envs/pyjulia/bin/python"
 ] build PyCall
 ] activate ctrl-eval-engine-app
 using CtrlEvalEngine
@@ -66,8 +66,8 @@ and from Python, initialize PyJulia against the engine project:
 
 ```python
 from julia.api import LibJulia
-api = LibJulia.load(julia="/home/volttron/julia-1.10.4/bin/julia")
-api.init_julia(["--project=/home/volttron/ctrl-eval-engine-app"])
+api = LibJulia.load(julia="/home/user/julia-1.10.4/bin/julia")
+api.init_julia(["--project=/home/user/ctrl-eval-engine-app"])
 from julia import CtrlEvalEngine
 ```
 

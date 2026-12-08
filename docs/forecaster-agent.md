@@ -2,19 +2,19 @@
 
 [Code & Installation Instructions](https://github.com/interoperability-control-modules/load-forecaster){ .md-button }
 
-The Forecaster Agent (Load Forecaster) is a VOLTTRON agent that produces short-term forecasts of building electrical
+The Forecaster Agent (Load Forecaster) is an agent that produces short-term forecasts of building electrical
 and cooling load for use by the [Scheduler](scheduler.md) and other Interoperability Framework and Control Module applications. It utilizes historical
-data from the VOLTTRON historian, a weather forecast, and a thermal model to predict future energy load and outdoor
+data from the platform's historian, a weather forecast, and a thermal model to predict future energy load and outdoor
 temperature conditions, helping anticipate grid needs and optimize the scheduling and operation of energy storage
-systems. Forecasts are published on the VOLTTRON message bus, where they are consumed by the Scheduler and recorded
+systems. Forecasts are published on the message bus, where they are consumed by the Scheduler and recorded
 for visualization alongside the [Grid Signals](grid-signals.md).
 
 ## How it works
 
 1. **Historical data.** The agent queries the historian (by default a PostgreSQL historian, optionally on an external
-   VOLTTRON platform) for the whole-building power and the BESS power over a configurable collection window, and
+   platform) for the whole-building power and the BESS power over a configurable collection window, and
    subtracts the storage contribution to obtain the uncontrollable building load.
-2. **Weather forecast.** A 24-hour outdoor air temperature forecast is obtained from the VOLTTRON weather agent for
+2. **Weather forecast.** A 24-hour outdoor air temperature forecast is obtained from the platform's weather agent for
    the configured location.
 3. **Load prediction.** A building load model predicts the hourly load profile for the coming forecast window
    (24 hours by default) from the historical profile for the current weekday, the season, and the forecast
@@ -38,7 +38,7 @@ The Scheduler subscribes to this topic through its `load_forecast_topic` and `lo
 | `run_schedule`             | Cron expression for when the forecast is produced (default daily at midnight).                      |
 | `window_length`            | Number of hourly steps in the forecast horizon (default `24`).                                      |
 | `data_source`              | VIP identity of the historian used for historical data (default `postgres.cetc`).                   |
-| `external_platform`        | Name of the external VOLTTRON platform hosting the historian, for cross-platform RPC.               |
+| `external_platform`        | Name of the external platform hosting the historian, for cross-platform RPC.                        |
 | `load_topic`               | Historian topic of the whole-building power measurement.                                            |
 | `duration_data_collection` | Number of days of historical data to retrieve.                                                      |
 | `start_day_data_collection` | Number of days before today at which the collection window ends (default `1`).                     |
@@ -67,15 +67,14 @@ The Scheduler subscribes to this topic through its `load_forecast_topic` and `lo
 ## Requirements
 
 * Python >= 3.10
-* VOLTTRON >= 10.0
+* An installed and running platform
 * `pandas`, `numpy`, `matplotlib`, `pyomo`
-* A VOLTTRON historian holding the building and BESS power history, and a VOLTTRON weather agent
+* A historian holding the building and BESS power history, and a weather agent
 
 ## Installation
 
-Before installing, VOLTTRON should be installed and running with its virtual environment active.
+Before installing, the platform should be installed and running with its virtual environment active. Clone the repository, install the package into that environment, and start it as an agent of the platform. Then store its configuration in the platform's configuration store, or edit it on the **Agents** tab of the [configuration UI](configuration-ui.md).
 
 ```shell
 git clone https://github.com/interoperability-control-modules/load-forecaster
-vctl install ./load-forecaster --tag load-forecaster --start
 ```

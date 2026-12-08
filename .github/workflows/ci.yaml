@@ -20,9 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
+      # Markdown 3.10 rejects the malformed tag mkdocs-caption 1.3.0 writes (no space between attributes), which
+      # shows every figure and table caption as raw text. Remove the pin when mkdocs-caption fixes it.
       - run: pip install \
           mkdocs-material \
-          mkdocs-caption
+          mkdocs-caption \
+          "Markdown<3.10"
       - run: mkdocs gh-deploy --force
   deploy:
     needs: build_mkdocs

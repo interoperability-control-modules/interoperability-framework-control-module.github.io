@@ -46,8 +46,8 @@ Novel modes are configured as entries of the `modes` list, like any other mode. 
 
 ```json
 {
-  "ctrl_eval_engine_app_path": "/home/volttron/ctrl-eval-engine-app",
-  "julia_path": "/home/volttron/julia-1.10.4/bin/julia",
+  "ctrl_eval_engine_app_path": "/home/user/ctrl-eval-engine-app",
+  "julia_path": "/home/user/julia-1.10.4/bin/julia",
   "resolution": 300,
   "ess": { "class_name": "SebBESS", "ess_topic": "devices/PNNL/SEB/BESS/all", "...": "..." },
   "use_cases": [
