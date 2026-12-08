@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://interoperability-control-modules.github.io/interoperability-framework-control-module.github.io/message-bus-adapter/">
       
       
-        <link rel="prev" href="../interoperability-service/">
+        <link rel="prev" href="../resource-bridge/">
       
       
         <link rel="next" href="../mqtt/">
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -270,6 +270,34 @@
     
   
     Interoperability Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
   
 
     
@@ -863,14 +891,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -891,14 +919,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1046,7 +1074,7 @@
 
 <h1 id="message-bus-adapters">Message Bus Adapters</h1>
 <p><a class="md-button" href="https://github.com/interoperability-control-modules/message-bus-adapter">Code &amp; Installation Instructions</a></p>
-<p>The Message Bus Adapter is a VOLTTRON agent that relays data between the internal framework message bus and a
+<p>The Message Bus Adapter is an agent of the framework platform that relays data between the internal framework message bus and a
 foreign message bus, such as an OpenFMB bus running on <a href="../mqtt/">MQTT</a> or <a href="../nats/">NATS</a>. It is the component that
 allows the <a href="../interoperability-service/">Interoperability Service</a> and the control agents to exchange data with
 devices and applications that live on an external publish/subscribe bus, as shown on the
@@ -1077,22 +1105,22 @@ currently available:</p>
 </table>
 <h2 id="how-it-works">How it works</h2>
 <p>The adapter starts a protocol proxy manager for the configured <code>bus_type</code> and launches one proxy process per remote
-broker. Messages then flow in both directions:</p>
+broker. The remote bus's topics exist on the framework's own bus under the same names. A topic carries the JSON form
+of the alias format registered for it, with message headers that identify the encoding and the OpenFMB message type,
+and the adapter only re-serialises:</p>
 <ul>
 <li><strong>Remote to local.</strong> When a proxy receives a message from the remote bus, it forwards it to the adapter. The adapter
-  asks the Interoperability Service to resolve the remote topic (split using the bus's own delimiter, <code>/</code> for MQTT
-  and <code>.</code> for NATS) to a canonical resource. The resource definition includes the transform needed to convert the
-  remote payload into the local data format. The adapter applies the transform and publishes the result on the
-  VOLTTRON message bus at the resource's local topic.</li>
-<li><strong>Local to remote.</strong> When a remote peer requests a subscription to a local topic, the adapter resolves the topic in
-  the same way, subscribes to the canonical publication topic on the VOLTTRON bus, and forwards each transformed
-  message back to the requesting proxy, which publishes it on the remote bus.</li>
+  looks up the alias registered as exactly that topic in the <a href="../interoperability-service/">Interoperability Service</a>,
+  decodes the payload with the alias's encoding (JSON or protobuf), and republishes it on the same topic on the
+  framework bus. Topics that are not registered exactly are dropped rather than matched by prefix.</li>
+<li><strong>Local to remote.</strong> Topics listed in <code>local_subscriptions</code> are served for as long as the adapter runs: any
+  publication on them by another agent is encoded as the alias declares and sent to the remote bus. Neither MQTT nor
+  NATS tells a publisher who is listening, so the topics are declared rather than discovered.</li>
 </ul>
-<p>Because all topic resolution and payload transformation is delegated to the Interoperability Service, the adapter
-needs no protocol-specific mapping logic of its own. The service's
-<a href="../interoperability-service/#bundled-transforms">bundled transforms</a> among IEC 61850, IEEE 1815.2, IEEE 2030.5,
-IEEE 1547.1, SunSpec, and OpenFMB are available immediately; adding a mapping or transform to the service is
-sufficient to expose a new resource across the bus boundary.</p>
+<p>The translation between a device's own data and the OpenFMB profile on the bus is done by the
+<a href="../resource-bridge/">Resource Bridge</a>, which has an OpenFMB profile topic as one end of a bridge, or by any other
+OpenFMB-aware agent. The adapter itself contains no protocol-specific mapping logic. Earlier versions also
+transformed and wrote devices in a "translate" mode; that mode was removed in favour of the Resource Bridge.</p>
 <h2 id="interface">Interface</h2>
 <p>The adapter runs with the VIP identity <code>platform.bus_adapter</code> and exports the following RPC methods for local agents:</p>
 <table>
@@ -1117,6 +1145,8 @@ sufficient to expose a new resource across the bus boundary.</p>
 </tr>
 </tbody>
 </table>
+<p>Payloads cross the link between adapter and proxy in a JSON envelope. Binary (protobuf) payloads are hex-encoded
+on that link and published as raw bytes on the remote bus.</p>
 <p>A <code>unique_remote_id</code> is <code>[bus_type, name]</code> when the adapter entry has a <code>name</code>, otherwise <code>[bus_type, host, port]</code>
 for MQTT and <code>[bus_type, servers]</code> for NATS. Only remotes present in the configuration can be addressed.</p>
 <h2 id="configuration">Configuration</h2>
@@ -1164,6 +1194,27 @@ MQTT bus:</p>
 <td>Optional handle used to form the <code>unique_remote_id</code>.</td>
 </tr>
 <tr>
+<td><code>adapters[].local_subscriptions</code></td>
+<td>false</td>
+<td>list</td>
+<td></td>
+<td>Remote topics served from local data, as described above. Not passed to the proxy.</td>
+</tr>
+<tr>
+<td><code>adapters[].remote_subscriptions</code></td>
+<td>false</td>
+<td>list</td>
+<td></td>
+<td>Topics the proxy subscribes to on the remote bus as soon as it is up, equivalent to calling <code>subscribe</code> at start-up. Exact topics are preferred; wildcard entries are accepted with a warning.</td>
+</tr>
+<tr>
+<td><code>definitions</code></td>
+<td>false</td>
+<td>object</td>
+<td></td>
+<td>Remote topic to a resource declared in this configuration instead of resolved through the service.</td>
+</tr>
+<tr>
 <td><code>proxy_registration_timeout</code></td>
 <td>false</td>
 <td>number</td>
@@ -1174,27 +1225,20 @@ MQTT bus:</p>
 </table>
 <p>A proxy is launched for every configured adapter when the configuration is loaded, and the adapter stays idle with a
 warning until a <code>bus_type</code> is configured. Changing <code>bus_type</code> at runtime is not supported; restart the agent instead.</p>
-<p>Store the configuration in the VOLTTRON configuration store:</p>
-<pre><code class="language-shell">vctl config store platform.bus_adapter config path/to/config.json
-</code></pre>
+<p>Store the configuration in the platform's configuration store, or edit it from the <a href="../configuration-ui/">Bridges tab of the configuration UI</a>.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Python &gt;= 3.10</li>
-<li>Modular Eclipse VOLTTRON (<code>volttron-core</code> &gt;= 2.0)</li>
+<li>The platform core, version 2.0.0rc30 or later</li>
 <li><code>protocol-proxy</code> &gt;= 2.0.0rc1 and at least one protocol proxy implementation (<a href="../mqtt/">MQTT</a> or <a href="../nats/">NATS</a>)</li>
-<li>A running <a href="../interoperability-service/">Interoperability Service</a> for topic resolution and payload transformation</li>
+<li>A running <a href="../interoperability-service/">Interoperability Service</a> for topic resolution</li>
+<li><code>icm-lib-resources</code> with its <code>openfmb</code> extra when any alias uses protobuf encoding</li>
 </ul>
 <h2 id="installation">Installation</h2>
-<p>Before installing, VOLTTRON should be installed and running and its virtual environment should be active.
-Install the protocol proxy for the bus you intend to use, then install the adapter:</p>
+<p><a href="../icm-stack/">icmstack</a> installs and starts the adapter together with a broker (<code>icmstack start bus-adapter</code>). To install it by hand, install the protocol proxy for the bus you intend to use,</p>
 <pre><code class="language-shell">pip install git+https://github.com/interoperability-control-modules/lib-protocol-proxy-mqtt   # or lib-protocol-proxy-nats
-git clone https://github.com/interoperability-control-modules/message-bus-adapter
-vctl install ./message-bus-adapter --vip-identity platform.bus_adapter --tag bus_adapter --start
-vctl config store platform.bus_adapter config path/to/config.json
 </code></pre>
-<p>View the status of the installed agent:</p>
-<pre><code class="language-shell">vctl status
-</code></pre>
+<p>then install the <code>message-bus-adapter</code> package into the platform's environment and start it as an agent with the identity <code>platform.bus_adapter</code>. Its state is shown on the <strong>Agents</strong> tab of the <a href="../configuration-ui/">configuration UI</a> and by <code>icmstack status</code>.</p>
 
 
 
@@ -1247,7 +1291,7 @@ vctl config store platform.bus_adapter config path/to/config.json
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

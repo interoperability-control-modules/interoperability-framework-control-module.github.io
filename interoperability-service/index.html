@@ -14,14 +14,14 @@
         <link rel="prev" href="../interoperability-framework/">
       
       
-        <link rel="next" href="../message-bus-adapter/">
+        <link rel="next" href="../resource-bridge/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -569,6 +569,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../message-bus-adapter/" class="md-nav__link">
         
   
@@ -1040,14 +1068,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -1068,14 +1096,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1418,15 +1446,12 @@ standards-based communication and reduces integration complexity:</p>
 registry</strong> that holds declarative field-mapping rules between data formats and finds a chain of transforms from the
 format a resource is published in to the format a consumer asked for. Consumers call one RPC, <code>resolve</code>, and get back
 the resource definition plus the transform needed to read it in their preferred format.</p>
-<p>As illustrated in <a href="#interop-service-mapping"></a>, the service acts as a translator of communication interfaces and data
+<p>As illustrated in <a href="#interop-service-mapping">Figure 1</a>, the service acts as a translator of communication interfaces and data
 models between control stations or outstations that implement different protocols.</p>
-<p>&lt;figure-caption identifier="Figure"id=interop-service-mapping&gt;</p>
-<p>The Interoperability Service translates communication interfaces and data models between IEC 61850 IEDs, SunSpec Modbus, IEEE 1815.2 (DNP3), IEEE 2030.5 (HTTP), and OpenFMB nodes on a message bus. </p>
-<p><figure-caption-end></figure-caption-end></p>
-<p><img alt="" src="../images/interop-service-mapping.png"></p>
+<p><figure id="interop-service-mapping"><img alt="" src="../images/interop-service-mapping.png"><figcaption>Figure 1: The Interoperability Service translates communication interfaces and data models between IEC 61850 IEDs, SunSpec Modbus, IEEE 1815.2 (DNP3), IEEE 2030.5 (HTTP), and OpenFMB nodes on a message bus. </figcaption></figure></p>
 <h2 id="graph-and-transform-based-interoperability">Graph- and Transform-Based Interoperability</h2>
 <p>Rather than maintaining a direct mapping between every pair of protocols, the service maps each protocol-specific
-data model once onto a common data model, as shown in <a href="#interop-service-graph-transform"></a>. Transforms between data
+data model once onto a common data model, as shown in <a href="#interop-service-graph-transform">Figure 2</a>. Transforms between data
 formats are stored as edges in a directed graph keyed by format name. A conversion from one format to another is
 found as a path through this graph, so multi-stage transformations are composed automatically from reusable steps.
 For example, with the bundled IEEE 1815.2 to IEC 61850 and IEC 61850 to SunSpec transforms registered, a request for
@@ -1441,10 +1466,7 @@ described under <a href="#choosing-between-chains">Choosing between chains</a>. 
   OpenFMB, and other supported interfaces.</li>
 <li>Reduces protocol-specific custom integration.</li>
 </ul>
-<p>&lt;figure-caption identifier="Figure"id=interop-service-graph-transform&gt;</p>
-<p>Generalized graph- and transform-based interoperability. Source and target protocols are mapped once through a common data model, and multi-stage transformations are derived from the transform graph. </p>
-<p><figure-caption-end></figure-caption-end></p>
-<p><img alt="" src="../images/interop-service-graph-transform.png"></p>
+<p><figure id="interop-service-graph-transform"><img alt="" src="../images/interop-service-graph-transform.png"><figcaption>Figure 2: Generalized graph- and transform-based interoperability. Source and target protocols are mapped once through a common data model, and multi-stage transformations are derived from the transform graph. </figcaption></figure></p>
 <h2 id="concepts">Concepts</h2>
 <h3 id="uniquely-addressable-identifiers">Uniquely Addressable Identifiers</h3>
 <p>A UAI is an ordered tuple of path segments, for example <code>("site1", "feeder2", "pv_inverter")</code>. Internally the
@@ -1636,11 +1658,8 @@ merged into the enclosing group at that position. This turns a list of curve poi
 }
 </code></pre>
 <h3 id="functions">Functions</h3>
-<p>&lt;table-caption identifier="Table"id=transform-functions&gt;</p>
-<p>Transform functions </p>
-<p><table-caption-end></table-caption-end></p>
-<table>
-<thead>
+<table id="transform-functions">
+<caption style="caption-side:bottom">Table 1: Transform functions </caption><thead>
 <tr>
 <th>Function</th>
 <th>Effect</th>
@@ -1767,19 +1786,19 @@ classes. Where the SunSpec scale factors are applied is a build-time choice, <co
 </thead>
 <tbody>
 <tr>
-<td><code>transform</code></td>
-<td>The driver publishes raw registers including the <code>_SF</code> points; reads apply <code>scale_reg_pow_10</code> and writes bake the discovered factor in as a constant.</td>
+<td><code>driver</code> (default)</td>
+<td>The driver applies the factors through a <code>Transform</code> column in its registry (<code>sunssf(705_V_SF)</code>); the <code>_SF</code> points are omitted and the transforms pass values through unchanged.</td>
 </tr>
 <tr>
-<td><code>driver</code></td>
-<td>The driver applies the factors through a <code>Transform</code> column in its registry; the <code>_SF</code> points are omitted and the transforms pass values through unchanged.</td>
+<td><code>service</code></td>
+<td>The driver publishes raw registers including the <code>_SF</code> points; reads apply <code>scale_reg_pow_10</code> and writes bake the discovered factor in as a constant. This mode was called <code>transform</code> before November 2026.</td>
 </tr>
 </tbody>
 </table>
 <p>The SunSpec discovery tool scans a device over Modbus TCP or RTU, or reads a pysunspec2 JSON device description
 offline, and writes the whole configuration set: a registry for the <code>modbus</code> driver, a registry for the <code>fake</code>
 driver with the discovered values as starting values, the device configurations for both, the service configuration,
-and a <code>vctl</code> script that stores them. It requires the optional <code>discovery</code> extra, which installs pysunspec2.</p>
+and a script that stores them in the platform's configuration store. It requires the optional <code>discovery</code> extra, which installs pysunspec2.</p>
 <pre><code class="language-shell">pip install "interoperability-service[discovery] @ git+https://github.com/interoperability-control-modules/interoperability-service"
 python -m interoperability.discovery.sunspec --host 10.0.0.21 --unit 1 --scaling driver --out build/
 python -m interoperability.discovery.sunspec --file device.json --out build/   # offline
@@ -1805,8 +1824,8 @@ python -m interoperability.discovery.sunspec --file device.json --out build/   #
 </tr>
 <tr>
 <td><code>--scaling</code></td>
-<td><code>transform</code></td>
-<td><code>transform</code> or <code>driver</code>, as above.</td>
+<td><code>driver</code></td>
+<td><code>driver</code> or <code>service</code>, as above.</td>
 </tr>
 <tr>
 <td><code>--format-name</code></td>
@@ -1828,15 +1847,25 @@ python -m interoperability.discovery.sunspec --file device.json --out build/   #
 <p><strong>IEEE 1815.2 devices.</strong> The same machinery serves an outstation behind the <code>dnp3</code> driver, with point names
 <code>&lt;table&gt;_&lt;index&gt;</code> (<code>AI_297</code>, <code>AO_217</code>, <code>BI_93</code>) validated against the service's IEEE 1815.2 point registry. The
 device format maps onto <code>1815.2.inputs</code> and <code>1815.2.outputs</code>, and back from <code>1815.2.outputs</code> only, since inputs are
-read-only on a device. DNP3 has no self-description, so the discovery tool takes the point set from a test-tool
-profile file or any index listing and writes the same configuration set:</p>
+read-only on a device. The edit windows of curves and schedules are carried to the device as ordered batches of flat
+points. DNP3 has no self-description, so there are three ways to obtain the point set:</p>
+<ul>
+<li><strong>Scan.</strong> The <code>discover</code> RPC (and the Discover dialog of the <a href="../configuration-ui/">configuration UI</a>) integrity-polls
+  a reachable outstation and lists the points it serves.</li>
+<li><strong>Profile.</strong> <code>interoperability.discovery.dnp3</code> takes the point set from a test-tool profile file or any index listing.</li>
+<li><strong>Served outstation.</strong> For an outstation the platform itself serves, the service composes the device from the
+  function groups of the standard (<code>dnp3_functions</code> lists them with the size of each conformance core), including
+  optional points by name, sized curves and schedules, and the rows of multiplexed curve and schedule areas.</li>
+</ul>
 <pre><code class="language-shell">python -m interoperability.discovery.dnp3 --profile mandatory_1547.json --out build/ \
-    --outstation-ip 10.0.0.22 --port 20000
+    --outstation-ip 10.0.0.22 --port 20000 [--served]
 </code></pre>
-<p>It accepts <code>--scaling</code>, <code>--format-name</code> (default <code>dnp3_device</code>), <code>--device-topic</code>, and <code>--uai</code> as the SunSpec tool
-does. Multipliers and offsets come from the profile, so both scaling modes work without device discovery; the current
-<code>dnp3</code> driver applies neither, so <code>transform</code> is the mode that works today.</p>
-<p><strong>IEEE 2030.5.</strong> There is no register device to discover: the VOLTTRON 2030.5 agent mirrors a driver device to a
+<p>It accepts <code>--scaling</code>, <code>--format-name</code> (default <code>dnp3_device</code>), <code>--device-topic</code> and <code>--uai</code> as the SunSpec tool does,
+and <code>--served</code> for an outstation the platform serves. Multipliers and offsets come from the profile, so both scaling
+modes work without device discovery. In <code>driver</code> mode (the default) the multiplier goes in the registry's <code>Scaling</code>
+column, which the DNP3 proxy applies in both directions and in both roles, and an offset goes in the <code>Transform</code>
+column; the multiplier is never in both columns. In <code>service</code> mode the device-format transform applies them.</p>
+<p><strong>IEEE 2030.5.</strong> There is no register device to discover: the platform's 2030.5 interface mirrors a driver device to a
 2030.5 server through a point map of <code>Object::property</code> rows. <code>interoperability.discovery.point_maps</code> generates that
 map for any device format that reaches <code>2030.5</code> from the composed field map of the chosen chain. Messages from a
 2030.5 source are already in the service's <code>2030.5</code> format and need no device format.</p>
@@ -1853,10 +1882,10 @@ map for any device format that reaches <code>2030.5</code> from the composed fie
 </thead>
 <tbody>
 <tr>
-<td><code>resolve(uai, as_format=None, strict=False)</code></td>
+<td><code>resolve(uai, as_format=None, strict=False, fields=None, direction='read')</code></td>
 <td>RPC</td>
 <td>dict</td>
-<td>Resolves a UAI to its canonical resource. When <code>as_format</code> is given, the result also includes <code>target_format</code> and <code>transform</code>, the ordered list of transform patterns from the resource's <code>data_format</code> to <code>as_format</code> (empty when they are the same). Returns <code>{}</code> if nothing canonical is found and fails with <code>TransformNotFoundError</code> if the resource cannot be converted.</td>
+<td>Resolves a UAI to its canonical resource. When <code>as_format</code> is given, the result also includes <code>target_format</code> and <code>transform</code>, the ordered list of transform patterns from the resource's <code>data_format</code> to <code>as_format</code> (empty when they are the same). Returns <code>{}</code> if nothing canonical is found and fails with <code>TransformNotFoundError</code> if the resource cannot be converted. The result also carries the resource's <code>parameters</code> (aliases override the canonical's), its <code>encoding</code> and, for non-JSON encodings, a <code>codec</code>. <code>direction='write'</code> returns the chain that turns a message in <code>as_format</code> into the resource's own format, and <code>fields</code> names the fields the message carries so that the chain is chosen for how much of <em>those</em> it retains.</td>
 </tr>
 <tr>
 <td><code>lookup_transform(input_format, output_format)</code></td>
@@ -1875,6 +1904,54 @@ map for any device format that reaches <code>2030.5</code> from the composed fie
 <td>RPC</td>
 <td>bool</td>
 <td>Adds a transform edge at runtime. If the pair already has a different transform it is kept, with a warning, unless <code>update</code> is true; registering the same pattern again is a no-op. Malformed patterns are rejected. Returns whether the registry changed.</td>
+</tr>
+<tr>
+<td><code>transform_chain(input_format, output_format, fields=None)</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>The best chain between two formats with the formats it passes through and the fraction of <code>fields</code> it retains.</td>
+</tr>
+<tr>
+<td><code>list_formats()</code>, <code>list_transforms()</code></td>
+<td>RPC</td>
+<td>dict, list</td>
+<td>Every format the registry knows (whether it is a hub, its field declaration) and every registered edge with its measured properties and whether it is bundled, local or replaces a bundled one.</td>
+</tr>
+<tr>
+<td><code>describe_transform(input_format, output_format)</code>, <code>edge_report(input_format, output_format)</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>One edge in full (pattern, every field mapping with its fidelity), and what a direct transform contributes beside the alternative chains between the same formats.</td>
+</tr>
+<tr>
+<td><code>chain_report(input_format, output_format, fields=None)</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>The chain the service would pick, hop by hop: what each hop keeps and loses.</td>
+</tr>
+<tr>
+<td><code>compile_pattern(pattern, input_format=None)</code>, <code>preview(input_format, output_format, message, fields=None)</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>Validate a transform pattern as the registry would compile it, and run the chosen chain over one message without writing or publishing anything.</td>
+</tr>
+<tr>
+<td><code>check_references()</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>Alias reference cycles and dangling aliases.</td>
+</tr>
+<tr>
+<td><code>discover(protocol, options=None)</code>, <code>dnp3_functions()</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>Run a discovery generator (SunSpec, IEEE 1815.2, IEEE 2030.5) and return the entries a device needs, for a client to review and store; list the IEEE 1815.2 function groups a served outstation is composed from.</td>
+</tr>
+<tr>
+<td><code>driver_health(topic=None, regex=None)</code>, <code>driver_status(topic=None, regex=None)</code></td>
+<td>RPC</td>
+<td>dict</td>
+<td>The platform driver's health and point status reports, relayed for clients (such as the configuration UI) that reach agents through the web service.</td>
 </tr>
 <tr>
 <td><code>mapper/update</code></td>
@@ -2010,14 +2087,12 @@ device implements.</p>
 </tbody>
 </table>
 <p>Configuration definitions are authoritative: a transform for a pair that already exists replaces the earlier one, and
-a pair defined twice in one configuration keeps the first and logs a warning. Store the configuration with:</p>
-<pre><code class="language-shell">vctl config store platform.presentation config path/to/config.json
-</code></pre>
+a pair defined twice in one configuration keeps the first and logs a warning. Store the configuration in the platform's configuration store, or edit it on the <strong>Agents</strong> tab of the <a href="../configuration-ui/">configuration UI</a>.</p>
 <h2 id="consuming-a-resource-from-another-agent">Consuming a resource from another agent</h2>
-<p><code>interoperability.resource.ResourceData</code> is a client-side helper used by the
+<p><code>icm.resources.ResourceData</code> (from the <code>icm-lib-resources</code> package) is a client-side helper used by the
 <a href="../message-bus-adapter/">Message Bus Adapter</a> and available to any agent. It resolves a UAI through the service, compiles the returned transform, subscribes to the
 canonical publication topic, and delivers transformed payloads to a callback under the caller's own local topic:</p>
-<pre><code class="language-python">from interoperability.resource import ResourceData
+<pre><code class="language-python">from icm.resources import ResourceData
 
 def on_data(peer, sender, bus, topic, headers, message):
     ...  # message is already in the requested format
@@ -2053,7 +2128,7 @@ while device drivers provide direct point-to-point communication with controller
 <li><strong>Transform weighting is measured from the patterns alone.</strong> It does not know when a mapping is semantically
   approximate unless the author marks it with <code>approx()</code>, and there is no empirical round-trip check yet; the
   <code>lossiness</code> override exists so that one can be applied when it is written.</li>
-<li><strong>Inverse transforms</strong> are attached to most functions but reverse pipelines are not yet generated automatically.</li>
+<li><strong>Writes depend on inverses.</strong> A chain chosen with <code>direction='write'</code> can only use functions that declare an inverse; a point behind a function without one cannot be written back.</li>
 <li><strong>No default mappings ship with the package</strong>, so UAIs must be supplied through the configuration store, the
   <code>mapper/update</code> topic, or the discovery tools.</li>
 <li><strong>Agent-level tests</strong> of the RPC and pubsub behavior are not yet in place.</li>
@@ -2061,24 +2136,13 @@ while device drivers provide direct point-to-point communication with controller
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Python &gt;= 3.10</li>
-<li>Modular Eclipse VOLTTRON (<code>volttron-core</code> &gt;= 2.0.0rc30) or the
-  <a href="../der-control-fastlib/">der-control-fastlib runtime</a>. The agent falls back to the monolithic <code>volttron.platform</code>
-  imports if <code>volttron-core</code> is not installed.</li>
+<li>An installed and running platform</li>
 <li>Runtime libraries, installed with the package: <code>convtools</code>, <code>networkx</code>, <code>pydantic</code> 2, <code>pyparsing</code>, <code>treelib</code></li>
 <li>Optional <code>discovery</code> extra for the SunSpec discovery tool: <code>pysunspec2</code></li>
 </ul>
 <h2 id="installation">Installation</h2>
-<p>Before installing, VOLTTRON should be installed and running and its virtual environment should be active.
-Information on how to install the VOLTTRON platform can be found
-<a href="https://github.com/eclipse-volttron/volttron-core">here</a>.</p>
-<pre><code class="language-shell">git clone https://github.com/interoperability-control-modules/interoperability-service
-vctl install ./interoperability-service --vip-identity platform.presentation --tag interop --start
-vctl config store platform.presentation config path/to/config.json
-vctl status
-</code></pre>
-<p>Other agents look the service up by the identity <code>platform.presentation</code>, so keep that identity unless the callers are
-also changed. For deployment on the der-control-fastlib runtime, including as a container, see
-<a href="../deployment/">Deployment</a>.</p>
+<p><a href="../icm-stack/">icmstack</a> installs and starts the service together with the rest of the framework (<code>icmstack start interop</code>), and the <a href="../configuration-ui/">configuration UI</a> manages it once it runs. To install it by hand, install the <code>interoperability-service</code> package into the platform's environment and start it as an agent with the identity <code>platform.presentation</code>.</p>
+<p>Other agents look the service up by that identity, so keep it unless the callers are also changed.</p>
 
 
 
@@ -2131,7 +2195,7 @@ also changed. For deployment on the der-control-fastlib runtime, including as a 
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

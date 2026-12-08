@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -268,6 +268,34 @@
     
   
     Interoperability Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
   
 
     
@@ -880,14 +908,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -908,14 +936,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1080,7 +1108,7 @@
 
 <h1 id="scheduler-agent">Scheduler Agent</h1>
 <p><a class="md-button" href="https://github.com/interoperability-control-modules/scheduler">Code &amp; Installation Instructions</a></p>
-<p>The scheduler agent plays a vital role within the VOLTTRON agents' framework, facilitating efficient energy management
+<p>The scheduler agent plays a vital role within the agents' framework, facilitating efficient energy management
 and ensuring seamless integration with other service agents. The agent is primarily responsible for scheduling energy
 storage and grid operations by leveraging forecasted data on demand, generation, and pricing. It is supported by a
 modular architecture allowing for incorporating various algorithmic approaches to optimize energy scheduling
@@ -1236,14 +1264,10 @@ record of the computed schedule for historians and other subscribers, such as th
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Python &gt;= 3.10</li>
-<li>VOLTTRON &gt;= 10.0</li>
+<li>An installed and running platform</li>
 </ul>
 <h2 id="installation">Installation</h2>
-<p>Before installing, VOLTTRON should be installed and running with its virtual environment active.</p>
-<pre><code class="language-shell">git clone https://github.com/interoperability-control-modules/scheduler
-vctl install ./scheduler --vip-identity agent.scheduler --tag scheduler --start
-vctl config store agent.scheduler config path/to/config.json
-</code></pre>
+<p><a href="../icm-stack/">icmstack</a> installs and starts the scheduler (<code>icmstack start scheduler</code>). To install it by hand, install the <code>scheduler</code> package into the platform's environment and start it as an agent. Store its configuration in the platform's configuration store, or edit it on the <strong>Agents</strong> tab of the <a href="../configuration-ui/">configuration UI</a>.</p>
 
 
 
@@ -1296,7 +1320,7 @@ vctl config store agent.scheduler config path/to/config.json
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

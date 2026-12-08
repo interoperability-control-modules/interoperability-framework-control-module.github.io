@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -268,6 +268,34 @@
     
   
     Interoperability Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
   
 
     
@@ -891,14 +919,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -919,14 +947,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1110,12 +1138,9 @@ operate the storage system. It currently produces:</p>
 <li><strong>CO₂ signals</strong>: carbon intensity and power generation breakdown, both real-time and as a 24-hour forecast, from
   the <a href="https://www.electricitymaps.com/">Electricity Maps</a> API.</li>
 </ul>
-<p>These signals, together with the outputs of the <a href="../forecaster-agent/">Forecaster Agent</a>, are stored by the VOLTTRON
-historian and visualized in Grafana, as shown in <a href="#grid-signals-dashboard"></a>.</p>
-<p>&lt;figure-caption identifier="Figure"id=grid-signals-dashboard&gt;</p>
-<p>Grafana dashboard of grid signals and forecasts: real-time and forecast CO₂ intensity, power consumption and generation breakdown, TOU prices, and the forecasted load and outdoor air temperature. </p>
-<p><figure-caption-end></figure-caption-end></p>
-<p><img alt="" src="../images/grid-signals-dashboard.jpg"></p>
+<p>These signals, together with the outputs of the <a href="../forecaster-agent/">Forecaster Agent</a>, are stored by the platform's
+historian and visualized in Grafana, as shown in <a href="#grid-signals-dashboard">Figure 1</a>.</p>
+<p><figure id="grid-signals-dashboard"><img alt="" src="../images/grid-signals-dashboard.jpg"><figcaption>Figure 1: Grafana dashboard of grid signals and forecasts: real-time and forecast CO₂ intensity, power consumption and generation breakdown, TOU prices, and the forecasted load and outdoor air temperature. </figcaption></figure></p>
 <h2 id="behavior-and-published-topics">Behavior and published topics</h2>
 <p>On configuration the agent schedules its runs and publishes to topics derived from the configured <code>campus</code>:</p>
 <table>
@@ -1148,7 +1173,7 @@ historian and visualized in Grafana, as shown in <a href="#grid-signals-dashboar
 per upcoming hour. The CO₂ forecast run fetches the last 24 hours of Electricity Maps data and shifts the timestamps
 forward 24 hours as a naive forecast.</p>
 <h2 id="configuration">Configuration</h2>
-<p>The agent is configured through the VOLTTRON configuration store. Signal types are nested under
+<p>The agent is configured through the platform's configuration store. Signal types are nested under
 <code>type_of_grid_service_signals</code>, with a <code>price</code> block and/or a <code>co2</code> block.</p>
 <table>
 <thead>
@@ -1255,13 +1280,12 @@ and whether a token is set.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Python &gt;= 3.10</li>
-<li>VOLTTRON &gt;= 10.0</li>
+<li>An installed and running platform</li>
 <li><code>pandas</code>, <code>numpy</code>, <code>python-dateutil</code>, <code>requests</code></li>
 </ul>
 <h2 id="installation">Installation</h2>
-<p>Before installing, VOLTTRON should be installed and running with its virtual environment active.</p>
+<p>Before installing, the platform should be installed and running with its virtual environment active. Clone the repository, install the package into that environment, and start it as an agent of the platform. Then store its configuration in the platform's configuration store, or edit it on the <strong>Agents</strong> tab of the <a href="../configuration-ui/">configuration UI</a>.</p>
 <pre><code class="language-shell">git clone https://github.com/interoperability-control-modules/grid-signals
-vctl install ./grid-signals --tag grid-signals --start
 </code></pre>
 
 
@@ -1315,7 +1339,7 @@ vctl install ./grid-signals --tag grid-signals --start
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

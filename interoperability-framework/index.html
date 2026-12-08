@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -350,6 +350,34 @@
     
   
     Interoperability Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
   
 
     
@@ -841,14 +869,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -869,14 +897,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1001,8 +1029,8 @@
 
 
 <h1 id="the-interoperability-framework">The Interoperability Framework</h1>
-<p>The Interoperability Framework, as shown in <a href="#interop-framework-services-diagram"></a> and described in
-<a href="#interop-framework-components-table"></a>, provides a set of open-source services and VOLTTRON agents which
+<p>The Interoperability Framework, as shown in <a href="#interop-framework-services-diagram">Figure 1</a> and described in
+<a href="#interop-framework-components-table">Table 1</a>, provides a set of open-source services and agents which
 work together to enable seamless integration, control, and optimization of energy storage systems within a grid
 environment, improving operational efficiency and grid stability. All components communicate via a message bus,
 with the data flowing through the bus being stored in a database.
@@ -1012,26 +1040,17 @@ visualizing, and analyzing metrics and log data from the various components.</p>
 native data models and protocols of field devices (SunSpec Modbus, IEEE 1815.2/DNP3, IEEE 2030.5, IEC 61850,
 OpenFMB) into a common format consumed by the scheduler, real-time control, grid information, and forecaster
 components.</p>
-<p>&lt;figure-caption identifier="Figure"id=interop-framework-services-diagram&gt;</p>
-<p>A suite of open-source services and agents for an interoperable framework. The Interoperability Service translates native device formats into the common format used by the control components. </p>
-<p><figure-caption-end></figure-caption-end></p>
-<p><img alt="" src="../images/interop-framework-services.png"></p>
+<p><figure id="interop-framework-services-diagram"><img alt="" src="../images/interop-framework-services.png"><figcaption>Figure 1: A suite of open-source services and agents for an interoperable framework. The Interoperability Service translates native device formats into the common format used by the control components. </figcaption></figure></p>
 <h2 id="architecture">Architecture</h2>
-<p>The framework is organized in layers, as shown in <a href="#interop-framework-layers"></a>. Control applications (real-time
+<p>The framework is organized in layers, as shown in <a href="#interop-framework-layers">Figure 2</a>. Control applications (real-time
 control, scheduling and dispatch, MESA modes, and user-defined controls) exchange commands and measurements with the
 Interoperability Framework. Within the framework, the Interoperability Service performs protocol translation and data
 mapping, the message bus (ZeroMQ or RabbitMQ) carries messages between components, and an interface layer of OpenFMB
 adapters, message bus adapters (MQTT, NATS), and device drivers connects to DER/ESS devices over their native
 protocols.</p>
-<p>&lt;figure-caption identifier="Figure"id=interop-framework-layers&gt;</p>
-<p>Layered architecture of the Interoperability Framework. </p>
-<p><figure-caption-end></figure-caption-end></p>
-<p><img alt="" src="../images/interop-framework-layers.png"></p>
-<p>&lt;table-caption identifier="Table"id=interop-framework-components-table&gt;</p>
-<p>Descriptions of framework components. </p>
-<p><table-caption-end></table-caption-end></p>
-<table>
-<thead>
+<p><figure id="interop-framework-layers"><img alt="" src="../images/interop-framework-layers.png"><figcaption>Figure 2: Layered architecture of the Interoperability Framework. </figcaption></figure></p>
+<table id="interop-framework-components-table">
+<caption style="caption-side:bottom">Table 1: Descriptions of framework components. </caption><thead>
 <tr>
 <th>Component</th>
 <th>Description</th>
@@ -1044,11 +1063,23 @@ protocols.</p>
 </tr>
 <tr>
 <td><a href="../message-bus-adapter/"><strong>Message Bus Adapters</strong></a></td>
-<td>VOLTTRON agent that relays data between the internal framework message bus and external OpenFMB message buses. Bus connections are provided by protocol proxies for <a href="../mqtt/">MQTT</a> and <a href="../nats/">NATS</a>. Topic resolution and payload transformation are delegated to the Interoperability Service. Code: <a href="https://github.com/interoperability-control-modules/message-bus-adapter">message-bus-adapter</a>, <a href="https://github.com/interoperability-control-modules/lib-protocol-proxy-mqtt">lib-protocol-proxy-mqtt</a>, <a href="https://github.com/interoperability-control-modules/lib-protocol-proxy-nats">lib-protocol-proxy-nats</a>.</td>
+<td>Agent that relays OpenFMB profile topics between the internal framework message bus and external message buses, re-serialising them as JSON or protobuf. Bus connections are provided by protocol proxies for <a href="../mqtt/">MQTT</a> and <a href="../nats/">NATS</a>. Topics are resolved through the Interoperability Service. Code: <a href="https://github.com/interoperability-control-modules/message-bus-adapter">message-bus-adapter</a>, <a href="https://github.com/interoperability-control-modules/lib-protocol-proxy-mqtt">lib-protocol-proxy-mqtt</a>, <a href="https://github.com/interoperability-control-modules/lib-protocol-proxy-nats">lib-protocol-proxy-nats</a>.</td>
+</tr>
+<tr>
+<td><a href="../resource-bridge/"><strong>Resource Bridge</strong></a></td>
+<td>Moves data between devices across protocols, or between a device and an OpenFMB profile topic, through the transform chains the Interoperability Service selects. Writes only changes, suppresses echoes and reports per-point errors. Code: <a href="https://github.com/interoperability-control-modules/resource-bridge">resource-bridge</a>.</td>
+</tr>
+<tr>
+<td><a href="../configuration-ui/"><strong>Configuration UI</strong></a></td>
+<td>Browser application for resources, devices, formats, transforms, bridges and agents, with staged changes applied in one step. Code: <a href="https://github.com/interoperability-control-modules/resource-config">resource-config</a>.</td>
+</tr>
+<tr>
+<td><a href="../icm-stack/"><strong>icmstack</strong></a></td>
+<td>Command-line installer that starts a complete framework with simulated end devices. Code: <a href="https://github.com/interoperability-control-modules/icm-stack">icm-stack</a>.</td>
 </tr>
 <tr>
 <td><a href="../openfmb/"><strong>OpenFMB Integration</strong></a></td>
-<td>Connects the framework to OpenFMB systems: message bus adapters on the OpenFMB bus, device drivers for direct device access, and identifier mapping and data-model transformations across supported protocols. Code: <a href="https://github.com/interoperability-control-modules/openfmb_der">openfmb_der</a> (OpenFMB test tool).</td>
+<td>Connects the framework to OpenFMB systems: message bus adapters on the OpenFMB bus, device drivers for direct device access, and identifier mapping and data-model transformations across supported protocols.</td>
 </tr>
 <tr>
 <td><a href="../scheduler/"><strong>Scheduler Agent</strong></a></td>
@@ -1064,7 +1095,7 @@ protocols.</p>
 </tr>
 <tr>
 <td><a href="../forecaster-agent/"><strong>Forecaster Agent</strong></a></td>
-<td>Utilizes historical data from the VOLTTRON historian, a weather forecast, and a thermal model to predict future energy load and outdoor temperature conditions. Helps utilities anticipate grid needs and optimize the scheduling and operation of energy storage systems. Code: <a href="https://github.com/interoperability-control-modules/load-forecaster">load-forecaster</a>.</td>
+<td>Utilizes historical data from the platform's historian, a weather forecast, and a thermal model to predict future energy load and outdoor temperature conditions. Helps utilities anticipate grid needs and optimize the scheduling and operation of energy storage systems. Code: <a href="https://github.com/interoperability-control-modules/load-forecaster">load-forecaster</a>.</td>
 </tr>
 <tr>
 <td><a href="../es-control-integration/"><strong>ES Control Integration</strong></a></td>
@@ -1165,7 +1196,7 @@ See <a href="../es-control-integration/">ES Control Integration</a>.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

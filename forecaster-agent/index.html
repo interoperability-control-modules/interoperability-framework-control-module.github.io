@@ -14,14 +14,14 @@
         <link rel="prev" href="../grid-signals/">
       
       
-        <link rel="next" href="../der-control-fastlib/">
+        <link rel="next" href="../icm-stack/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -268,6 +268,34 @@
     
   
     Interoperability Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
   
 
     
@@ -880,14 +908,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -908,14 +936,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1080,18 +1108,18 @@
 
 <h1 id="forecaster-agent">Forecaster Agent</h1>
 <p><a class="md-button" href="https://github.com/interoperability-control-modules/load-forecaster">Code &amp; Installation Instructions</a></p>
-<p>The Forecaster Agent (Load Forecaster) is a VOLTTRON agent that produces short-term forecasts of building electrical
+<p>The Forecaster Agent (Load Forecaster) is an agent that produces short-term forecasts of building electrical
 and cooling load for use by the <a href="../scheduler/">Scheduler</a> and other Interoperability Framework and Control Module applications. It utilizes historical
-data from the VOLTTRON historian, a weather forecast, and a thermal model to predict future energy load and outdoor
+data from the platform's historian, a weather forecast, and a thermal model to predict future energy load and outdoor
 temperature conditions, helping anticipate grid needs and optimize the scheduling and operation of energy storage
-systems. Forecasts are published on the VOLTTRON message bus, where they are consumed by the Scheduler and recorded
+systems. Forecasts are published on the message bus, where they are consumed by the Scheduler and recorded
 for visualization alongside the <a href="../grid-signals/">Grid Signals</a>.</p>
 <h2 id="how-it-works">How it works</h2>
 <ol>
 <li><strong>Historical data.</strong> The agent queries the historian (by default a PostgreSQL historian, optionally on an external
-   VOLTTRON platform) for the whole-building power and the BESS power over a configurable collection window, and
+   platform) for the whole-building power and the BESS power over a configurable collection window, and
    subtracts the storage contribution to obtain the uncontrollable building load.</li>
-<li><strong>Weather forecast.</strong> A 24-hour outdoor air temperature forecast is obtained from the VOLTTRON weather agent for
+<li><strong>Weather forecast.</strong> A 24-hour outdoor air temperature forecast is obtained from the platform's weather agent for
    the configured location.</li>
 <li><strong>Load prediction.</strong> A building load model predicts the hourly load profile for the coming forecast window
    (24 hours by default) from the historical profile for the current weekday, the season, and the forecast
@@ -1144,7 +1172,7 @@ for visualization alongside the <a href="../grid-signals/">Grid Signals</a>.</p>
 </tr>
 <tr>
 <td><code>external_platform</code></td>
-<td>Name of the external VOLTTRON platform hosting the historian, for cross-platform RPC.</td>
+<td>Name of the external platform hosting the historian, for cross-platform RPC.</td>
 </tr>
 <tr>
 <td><code>load_topic</code></td>
@@ -1193,14 +1221,13 @@ for visualization alongside the <a href="../grid-signals/">Grid Signals</a>.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Python &gt;= 3.10</li>
-<li>VOLTTRON &gt;= 10.0</li>
+<li>An installed and running platform</li>
 <li><code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>pyomo</code></li>
-<li>A VOLTTRON historian holding the building and BESS power history, and a VOLTTRON weather agent</li>
+<li>A historian holding the building and BESS power history, and a weather agent</li>
 </ul>
 <h2 id="installation">Installation</h2>
-<p>Before installing, VOLTTRON should be installed and running with its virtual environment active.</p>
+<p>Before installing, the platform should be installed and running with its virtual environment active. Clone the repository, install the package into that environment, and start it as an agent of the platform. Then store its configuration in the platform's configuration store, or edit it on the <strong>Agents</strong> tab of the <a href="../configuration-ui/">configuration UI</a>.</p>
 <pre><code class="language-shell">git clone https://github.com/interoperability-control-modules/load-forecaster
-vctl install ./load-forecaster --tag load-forecaster --start
 </code></pre>
 
 
@@ -1254,7 +1281,7 @@ vctl install ./load-forecaster --tag load-forecaster --start
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

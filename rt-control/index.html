@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -268,6 +268,34 @@
     
   
     Interoperability Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Bridge
   
 
     
@@ -904,14 +932,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../der-control-fastlib/" class="md-nav__link">
+      <a href="../icm-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    der-control-fastlib Runtime
+    icmstack Installer
   
 
     
@@ -932,14 +960,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../configuration-ui/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Deploying the Framework and Applications
+    Configuration UI
   
 
     
@@ -1142,12 +1170,9 @@ The built-in control modes fall into two families, each described on its own pag
 <p>ESS classes abstract an energy storage system into a standard interface for use by control modes.
 The base class allows configuration of points on which state of charge and power
 can be monitored and (in the case of power) commanded.
-Currently two built-in ESS classes are shown in <a href="#storage-systems"></a></p>
-<p>&lt;table-caption identifier="Table"id=storage-systems&gt;</p>
-<p>Energy Storage Systems Implemented in the Real-Time Control Agent </p>
-<p><table-caption-end></table-caption-end></p>
-<table>
-<thead>
+Currently two built-in ESS classes are shown in <a href="#storage-systems">Table 1</a></p>
+<table id="storage-systems">
+<caption style="caption-side:bottom">Table 1: Energy Storage Systems Implemented in the Real-Time Control Agent </caption><thead>
 <tr>
 <th>Storage System</th>
 <th>Description</th>
@@ -1166,15 +1191,12 @@ Currently two built-in ESS classes are shown in <a href="#storage-systems"></a><
 </table>
 <h3 id="usecase">UseCase</h3>
 <p>UseCases are information services intended to collect data necessary to actualize some goal with the storage system.
-The UseCase ingests data from elsewhere in the VOLTTRON ecosystem, performs any necessary model calculations or
+The UseCase ingests data from elsewhere in the ecosystem, performs any necessary model calculations or
 transformations, and makes it available to control modes through properties. Eight built-in Use Cases are available,
-as shown in <a href="#use-cases"></a> (It should be noted that some modelled values are provided only as stubs.
+as shown in <a href="#use-cases">Table 2</a> (It should be noted that some modelled values are provided only as stubs.
 These may be implemented by users who subclass these with their own model.)</p>
-<p>&lt;table-caption identifier="Table"id=use-cases&gt;</p>
-<p>Use Cases Implemented in the Real-Time Control Agent </p>
-<p><table-caption-end></table-caption-end></p>
-<table>
-<thead>
+<table id="use-cases">
+<caption style="caption-side:bottom">Table 2: Use Cases Implemented in the Real-Time Control Agent </caption><thead>
 <tr>
 <th>Use Case</th>
 <th>Description</th>
@@ -1227,14 +1249,11 @@ These may be implemented by users who subclass these with their own model.)</p>
 <h3 id="mode">Mode</h3>
 <p>Control Modes contain the implementation of an algorithm for actuating the storage system.
 These may, optionally, ingest data from UseCases. They control the storage hardware through
-the interface of EnergyStorageSystem classes. The built-in modes are listed in <a href="#control-mode-families"></a> and
+the interface of EnergyStorageSystem classes. The built-in modes are listed in <a href="#control-mode-families">Table 3</a> and
 described in detail on the <a href="../mesa-modes/">MESA Modes</a> and <a href="../novel-real-time-control/">Novel Real-Time Control</a>
 pages.</p>
-<p>&lt;table-caption identifier="Table"id=control-mode-families&gt;</p>
-<p>Control mode families implemented in the Real-Time Control Agent </p>
-<p><table-caption-end></table-caption-end></p>
-<table>
-<thead>
+<table id="control-mode-families">
+<caption style="caption-side:bottom">Table 3: Control mode families implemented in the Real-Time Control Agent </caption><thead>
 <tr>
 <th>Family</th>
 <th>Modes</th>
@@ -1310,7 +1329,7 @@ pages.</p>
 <tbody>
 <tr>
 <td><code>ess_topic</code></td>
-<td>A VOLTTRON topic which will be monitored for publishes from the storage device.</td>
+<td>A topic which will be monitored for publishes from the storage device.</td>
 </tr>
 <tr>
 <td><code>soc_point</code></td>
@@ -1322,7 +1341,7 @@ pages.</p>
 </tr>
 <tr>
 <td><code>power_command_topic</code></td>
-<td>A VOLTTRON topic which will be used to command power set points.</td>
+<td>A topic which will be used to command power set points.</td>
 </tr>
 <tr>
 <td><code>power_command_point</code></td>
@@ -1330,7 +1349,7 @@ pages.</p>
 </tr>
 <tr>
 <td><code>actuator_vip</code></td>
-<td>The VOLTTRON vip-identity of the agent being used to actuate the ESS.</td>
+<td>The vip-identity of the agent being used to actuate the ESS.</td>
 </tr>
 <tr>
 <td><code>actuation_method</code></td>
@@ -1348,7 +1367,7 @@ pages.</p>
 </table>
 <h3 id="use-case-settings-use_cases">Use case settings (<code>use_cases</code>)</h3>
 <p>Each use case data point is configured with a pair of keys, <code>&lt;identifier&gt;_topic</code> and <code>&lt;identifier&gt;_point</code>, naming the
-VOLTTRON topic to subscribe to and the point within the received message. For example, the Energy Arbitrage use case
+topic to subscribe to and the point within the received message. For example, the Energy Arbitrage use case
 uses <code>actual_price_topic</code> and <code>actual_price_point</code>.</p>
 <table>
 <thead>
@@ -1409,13 +1428,7 @@ the native protocol of each device. This enables coordinated actuation of multip
 MESA control modes, PNNL-developed control functions, and user-defined control algorithms, with both scheduling and
 real-time control.</p>
 <h2 id="installation">Installation</h2>
-<p>Before installing, VOLTTRON should be installed and running and its virtual environment should be active. The
-control modes also import on hosts without a VOLTTRON distribution, such as the
-<a href="../der-control-fastlib/">der-control-fastlib runtime</a>, where the compatibility layer supplies the platform imports.</p>
-<pre><code class="language-shell">git clone https://github.com/interoperability-control-modules/realtime-control-agent
-vctl install ./realtime-control-agent --vip-identity der.rtcontrol --tag rtcontrol --start
-vctl config store der.rtcontrol config path/to/config.json
-</code></pre>
+<p><a href="../icm-stack/">icmstack</a> installs and starts the agent (<code>icmstack start rtc</code>). To install it by hand, install the <code>realtime-control-agent</code> package into the platform's environment and start it as an agent. Store its configuration in the platform's configuration store, or edit it on the <strong>Agents</strong> tab of the <a href="../configuration-ui/">configuration UI</a>.</p>
 <p>The <a href="../novel-real-time-control/">novel modes</a> additionally require Julia and the Control Evaluation Engine; see
 <a href="../es-control-integration/">ES Control Integration</a>.</p>
 
@@ -1470,7 +1483,7 @@ vctl config store der.rtcontrol config path/to/config.json
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
