@@ -56,16 +56,21 @@ OpenFMB/MESA, and vendor-specific protocols via drivers. The goals of this effor
 Figure: Path to a protocol-agnostic, interoperable DER ecosystem: vendor engagement, device integration,
 interoperability testing, and framework refinement. {#industry-engagement}
 
-![](images/industry-engagement.png)
+![](images/EED_4459_FIG_Interoperability_v4-03.png)
 
 Figure: Ongoing interoperability test setup at PNNL. Path 1 reaches end devices through vendor gateways (Eaton,
 SEL RTAC, WAGO controller); Path 2 connects the framework directly to simulated end devices. {#testing-setup}
 
-![](images/testing-setup.png)
+![](images/EED_4459_FIG_Interoperability_v4-08.png)
 
 ## Simulated end devices
 
 [Code & Installation Instructions](https://github.com/interoperability-control-modules/simulated-end-devices){ .md-button }
+
+Figure: Path 2 of the test setup: the framework on the WAGO processor talks directly to the simulated end devices
+(BESS, inverter-based resources, flexible load, generator, meter) without a vendor gateway. {#simulated-end-devices}
+
+![](images/EED_4459_FIG_Interoperability_v4-07.png)
 
 The `simulated-end-devices` package provides the Path 2 devices of [](#testing-setup): software models of DERs that
 expose the standard protocols the framework speaks, so that the Interoperability Service, drivers, and control

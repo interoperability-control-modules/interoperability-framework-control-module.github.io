@@ -51,7 +51,7 @@ Figure: Generalized graph- and transform-based interoperability. Source and targ
 common data model, and multi-stage transformations are derived from the transform graph.
 {#interop-service-graph-transform}
 
-![](images/interop-service-graph-transform.png)
+![](images/EED_4459_FIG_Interoperability_v4-02.png)
 
 ## Concepts
 

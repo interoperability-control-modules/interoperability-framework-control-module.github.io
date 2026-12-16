@@ -44,7 +44,7 @@ drives the need for standards, but without a standardized communication and cont
 Figure: Why ESS matter, and the key challenges that a standardized communication and control framework must address.
 {#problem-definition}
 
-![](images/problem-definition.png)
+![](images/EED_4459_FIG_Interoperability_v4-04.png)
 
 # Proposed Solution
 
@@ -64,7 +64,7 @@ As shown in [](#proposed-solution), it sits between DER/ESS devices and the cont
 Figure: The proposed solution. The Interoperability Service provides protocol-agnostic integration between DER/ESS
 devices and control applications. {#proposed-solution}
 
-![](images/proposed-solution.png)
+![](images/EED_4459_FIG_Interoperability_v4-05.png)
 
 # User Guide
 
