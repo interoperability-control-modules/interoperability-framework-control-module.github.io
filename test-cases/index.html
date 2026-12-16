@@ -979,10 +979,11 @@ OpenFMB/MESA, and vendor-specific protocols via drivers. The goals of this effor
 <li>Conduct structured and repeatable interoperability testing across multiple use cases, using vendor feedback to
   refine data models, message mappings, framework capabilities, and real-time control workflows.</li>
 </ul>
-<p><figure id="industry-engagement"><img alt="" src="../images/industry-engagement.png"><figcaption>Figure 2: Path to a protocol-agnostic, interoperable DER ecosystem: vendor engagement, device integration, interoperability testing, and framework refinement. </figcaption></figure></p>
-<p><figure id="testing-setup"><img alt="" src="../images/testing-setup.png"><figcaption>Figure 3: Ongoing interoperability test setup at PNNL. Path 1 reaches end devices through vendor gateways (Eaton, SEL RTAC, WAGO controller); Path 2 connects the framework directly to simulated end devices. </figcaption></figure></p>
+<p><figure id="industry-engagement"><img alt="" src="../images/EED_4459_FIG_Interoperability_v4-03.png"><figcaption>Figure 2: Path to a protocol-agnostic, interoperable DER ecosystem: vendor engagement, device integration, interoperability testing, and framework refinement. </figcaption></figure></p>
+<p><figure id="testing-setup"><img alt="" src="../images/EED_4459_FIG_Interoperability_v4-08.png"><figcaption>Figure 3: Ongoing interoperability test setup at PNNL. Path 1 reaches end devices through vendor gateways (Eaton, SEL RTAC, WAGO controller); Path 2 connects the framework directly to simulated end devices. </figcaption></figure></p>
 <h2 id="simulated-end-devices">Simulated end devices</h2>
 <p><a class="md-button" href="https://github.com/interoperability-control-modules/simulated-end-devices">Code &amp; Installation Instructions</a></p>
+<p><figure id="simulated-end-devices"><img alt="" src="../images/EED_4459_FIG_Interoperability_v4-07.png"><figcaption>Figure 4: Path 2 of the test setup: the framework on the WAGO processor talks directly to the simulated end devices (BESS, inverter-based resources, flexible load, generator, meter) without a vendor gateway. </figcaption></figure></p>
 <p>The <code>simulated-end-devices</code> package provides the Path 2 devices of <a href="#testing-setup">Figure 3</a>: software models of DERs that
 expose the standard protocols the framework speaks, so that the Interoperability Service, drivers, and control
 applications can be exercised without hardware. One site configuration runs six devices behind a shared simulation
