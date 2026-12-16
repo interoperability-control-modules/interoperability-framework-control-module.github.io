@@ -30,7 +30,7 @@ protocols.
 
 Figure: Layered architecture of the Interoperability Framework. {#interop-framework-layers}
 
-![](images/interop-framework-layers.png)
+![](images/EED_4459_FIG_Interoperability_v4-01.png)
 
 Table: Descriptions of framework components. {#interop-framework-components-table}
 
